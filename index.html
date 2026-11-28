@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Digital Diary - Your Memory Sanctuary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">📔 Memory Sanctuary</h1>
+            <p class="tagline">Your personal digital diary</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- TODAY'S ENTRY STUDIO -->
+        <section class="studio-section">
+            <div class="studio-card">
+                <h2 class="section-title">Today's Entry</h2>
+
+                <!-- Emotion Selector -->
+                <div class="emotion-selector">
+                    <label>What is today's emotion?</label>
+                    <div class="emotion-grid">
+                        <button class="emotion-btn" data-emotion="Serene" style="--emotion-color: #87CEEB">😌 Serene</button>
+                        <button class="emotion-btn" data-emotion="Joyful" style="--emotion-color: #FFD700">😄 Joyful</button>
+                        <button class="emotion-btn" data-emotion="Nostalgic" style="--emotion-color: #DEB887">🌙 Nostalgic</button>
+                        <button class="emotion-btn" data-emotion="Melancholic" style="--emotion-color: #4A5568">😔 Melancholic</button>
+                        <button class="emotion-btn" data-emotion="Adventurous" style="--emotion-color: #FF6347">🚀 Adventurous</button>
+                        <button class="emotion-btn" data-emotion="Anxious" style="--emotion-color: #9370DB">😰 Anxious</button>
+                        <button class="emotion-btn" data-emotion="Inspired" style="--emotion-color: #32CD32">✨ Inspired</button>
+                    </div>
+                </div>
+
+                <!-- Location Tagging -->
+                <div class="location-section">
+                    <label>Where I went today</label>
+                    <input type="text" id="locationInput" placeholder="Add a location (e.g., Coffee Shop, Park, Home)..." class="location-input">
+                    <div id="locationTags" class="location-tags"></div>
+                </div>
+
+                <!-- Title Input -->
+                <div class="title-section">
+                    <input type="text" id="entryTitle" placeholder="Give today a title..." class="title-input">
+                </div>
+
+                <!-- Voice Recorder -->
+                <div class="voice-recorder">
+                    <div class="recorder-controls">
+                        <button id="recordBtn" class="record-btn">🎤 Start Recording</button>
+                        <span id="recordingTime" class="recording-time">00:00</span>
+                    </div>
+                    <div id="waveform" class="waveform-container">
+                        <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+                    </div>
+                    <div id="audioPlayer" class="audio-player" style="display: none;">
+                        <audio id="playbackAudio" controls></audio>
+                        <button id="deleteAudioBtn" class="delete-btn">🗑️ Delete</button>
+                    </div>
+                    <div id="transcript" class="transcript-box" contenteditable="true" placeholder="Your transcription will appear here..."></div>
+                </div>
+
+                <!-- Rich Text & Photo Journal -->
+                <div class="journal-section">
+                    <textarea id="journalText" class="journal-textarea" placeholder="Write your thoughts, feelings, and reflections..."></textarea>
+                    
+                    <div class="photo-uploader">
+                        <label for="photoInput" class="upload-label">📸 Add Photos</label>
+                        <input type="file" id="photoInput" multiple accept="image/*" style="display: none;">
+                        <div id="photoPreview" class="photo-preview"></div>
+                    </div>
+                </div>
+
+                <!-- Save Entry Button -->
+                <button id="saveBtn" class="save-btn">💾 Save Entry</button>
+            </div>
+        </section>
+
+        <!-- EMOTION-BASED TIMELINE -->
+        <section class="timeline-section">
+            <div class="timeline-header">
+                <h2 class="section-title">Your Emotional Journey</h2>
+
+                <!-- Search & Filter -->
+                <div class="search-filter-bar">
+                    <input type="text" id="searchInput" placeholder="Search by keywords, location, or emotion..." class="search-input">
+                    <div class="emotion-filter">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Serene">Serene</button>
+                        <button class="filter-btn" data-filter="Joyful">Joyful</button>
+                        <button class="filter-btn" data-filter="Nostalgic">Nostalgic</button>
+                        <button class="filter-btn" data-filter="Melancholic">Melancholic</button>
+                        <button class="filter-btn" data-filter="Adventurous">Adventurous</button>
+                        <button class="filter-btn" data-filter="Anxious">Anxious</button>
+                        <button class="filter-btn" data-filter="Inspired">Inspired</button>
+                    </div>
+                </div>
+
+                <!-- Mood Distribution Chart -->
+                <div class="chart-container">
+                    <canvas id="moodChart" class="mood-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Timeline Cards -->
+            <div id="timelineContainer" class="timeline-container"></div>
+        </section>
+    </div>
+
+    <!-- Memory Playback Modal -->
+    <div id="memoryModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <div class="modal-visuals">
+                    <canvas id="modalCanvas" class="modal-canvas"></canvas>
+                    <div id="modalPhotos" class="modal-photos"></div>
+                </div>
+                <div class="modal-info">
+                    <h3 id="modalTitle" class="modal-title"></h3>
+                    <p id="modalDate" class="modal-date"></p>
+                    <p id="modalLocation" class="modal-location"></p>
+                    <div id="modalAudio" class="modal-audio"></div>
+                    <div id="modalTranscript" class="modal-transcript"></div>
+                    <div id="modalJournal" class="modal-journal"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
